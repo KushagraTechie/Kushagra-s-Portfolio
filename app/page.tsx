@@ -1,69 +1,21 @@
 import Image from "next/image";
+import Link from "next/link";
+import { achievements, events, patentProject, profile, projects, skills } from "@/lib/portfolio-data";
+import InteractiveName from "@/app/components/interactive-name";
+import ImageLightbox from "@/app/components/image-lightbox";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main>
+    <section className="hero-section section-wrap" id="home">
+      <div className="hero-copy"><p className="eyebrow">FULL-STACK DEVELOPER <span>·</span> PHAGWARA, INDIA</p><h1><InteractiveName/></h1><p className="lede">I design and build useful software—from polished web interfaces to the systems and APIs behind them.</p><div className="actions"><Link className="button primary" href="/projects">Explore my work <span>↗</span></Link><Link className="button ghost" href="/contact">Let’s talk <span>↗</span></Link></div><div className="hero-links"><a href="/kushagra-bajpai-cv.pdf" target="_blank">Open my CV <span>↗</span></a><a className="cv-download" href="/kushagra-bajpai-cv.pdf" download>Download CV <span>↓</span></a></div><div className="hero-signature"><span>01 / 04</span><span>FRONTEND · BACKEND · API INTEGRATION</span></div></div>
+      <div className="hero-visual"><div className="hero-photo"><Image src="/portfolio-media/formal-suit-portrait.png" alt="Kushagra Bajpai in a formal suit" fill priority sizes="(max-width:700px) 90vw, 42vw"/><span className="photo-number">KB—01</span></div><div className="photo-note"><span className="note-dot"/> Available for opportunities <span className="note-arrow">↗</span></div><div className="photo-caption">KUSHAGRA BAJPAI <span>SOFTWARE ENGINEERING · 2026</span></div></div>
+    </section>
+    <section className="section-wrap intro-grid"><div><p className="eyebrow">A LITTLE ABOUT ME</p><h2>Curious by nature.<br/><em>Engineer by practice.</em></h2></div><div><p className="body-copy">I’m a Computer Science student at Lovely Professional University. My work spans responsive web applications, API integrations, data-backed workflows, and desktop tools. I care about making software clear to use and dependable behind the scenes.</p><Link className="underlink" href="/education">My journey & education ↗</Link></div></section>
+    <section className="section-wrap" id="work"><div className="section-title"><div><p className="eyebrow">SELECTED WORK</p><h2>Projects with a purpose<span className="accent">.</span></h2></div><Link className="underlink" href="/projects">All projects ↗</Link></div><div className="project-grid">{projects.slice(0,3).map((p,i)=><Link className={`project-card ${p.tone}`} href={`/projects/${p.slug}`} key={p.slug}><div className="project-card-image">{p.media[0]?<Image src={p.media[0]} alt={`${p.title} project screenshot`} fill sizes="(max-width:700px) 90vw, 30vw"/>:<div className="project-symbol">{p.title.slice(0,2).toUpperCase()}</div>}<span className="project-image-index">0{i+1} / {p.date}</span></div><h3>{p.title}</h3><p>{p.summary}</p><div className="tags">{p.stack.slice(0,4).map(x=><span key={x}>{x}</span>)}</div></Link>)}</div></section>
+    <section className="section-wrap patent-preview"><div className="patent-preview-copy"><p className="eyebrow">PATENT & R&amp;D · GLOWGENIUS</p><h2>{patentProject.subtitle}<span className="accent">.</span></h2><p>{patentProject.summary}</p><div className="patent-status-inline"><span>REQUEST {patentProject.requestId}</span><strong>{patentProject.status}</strong></div><Link className="button primary" href="/patent">Explore the prototype &amp; proof ↗</Link></div><ImageLightbox className="patent-preview-image" src={patentProject.images[0].src} alt={patentProject.images[0].alt} caption={patentProject.images[0].caption} imageSizes="(max-width:700px) 90vw, 42vw"/></section>
+    <section className="section-wrap split-band"><div><p className="eyebrow">RECOGNITION & CREDENTIALS</p><h2>Proof of the<br/><em>practice.</em></h2><p className="body-copy">Courses completed, challenges entered, and small wins that keep me learning.</p><div className="actions"><Link className="button primary" href="/certifications">View certifications ↗</Link><Link className="button ghost" href="/achievements">See achievements ↗</Link></div></div><div className="achievement-peek">{achievements.slice(0,3).map((a,i)=><div className="achievement-line" key={a.title}><span>0{i+1}</span><div><strong>{a.title}</strong><small>{a.detail}</small></div><b>↗</b></div>)}</div></section>
+    <section className="section-wrap event-peek"><div className="section-title"><div><p className="eyebrow">BEYOND THE BUILD</p><h2>Learning together<span className="accent">.</span></h2></div><Link className="underlink" href="/events">Events & hackathons ↗</Link></div><div className="event-row">{events.slice(0,2).map(e=><div className="event-mini" key={e.id}><span>{e.date}</span><strong>{e.title}</strong><small>{e.type} · {e.organization}</small></div>)}</div></section>
+    <section className="section-wrap skills-band"><div><p className="eyebrow">MY TOOLKIT</p><h2>Skills I use to<br/>build end to end.</h2><Link className="underlink" href="/skills">Explore all skills ↗</Link></div><div className="skills-grid">{skills.map(s=><div key={s.group}><small>{s.group}</small><p>{s.items.join(" · ")}</p></div>)}</div></section>
+    <section className="section-wrap home-contact"><p className="eyebrow">HAVE AN IDEA OR OPPORTUNITY?</p><h2>Let’s make<br/><em>something useful.</em></h2><div className="actions"><Link className="button primary" href="/contact">Contact me ↗</Link><a className="button ghost" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`} target="_blank" rel="noreferrer">Open Gmail ↗</a></div></section>
+  </main>;
 }
