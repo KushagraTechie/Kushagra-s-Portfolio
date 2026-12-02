@@ -4,7 +4,6 @@ import Image from "next/image";
 import { createPortal } from "react-dom";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { publicAsset } from "@/lib/site-paths";
 
 type Props = {
   src: string;
@@ -66,7 +65,7 @@ export default function ImageLightbox({
         >×</button>
         <div className={`lightbox-image${imageReady ? " is-ready" : ""}`}>
           <Image
-            src={publicAsset(src)}
+            src={src}
             alt={alt}
             fill
             sizes="(max-width: 700px) 96vw, 90vw"
@@ -97,7 +96,7 @@ export default function ImageLightbox({
       aria-label={`Open image: ${caption}`}
       aria-haspopup="dialog"
     >
-      {children ?? <Image src={publicAsset(src)} alt={alt} fill sizes={imageSizes} />}
+      {children ?? <Image src={src} alt={alt} fill sizes={imageSizes} />}
       <span className="lightbox-open-mark" aria-hidden="true">⤢</span>
     </button>
     {viewer}
