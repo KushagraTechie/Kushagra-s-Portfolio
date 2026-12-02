@@ -235,3 +235,18 @@ body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink
 @media(max-width:700px){.education-showcase,.skills-overview{grid-template-columns:1fr;gap:28px}.education-portrait-column{position:relative;top:auto;grid-row:1}.education-portrait-column .education-photo-frame{max-width:560px;margin:auto}.education-portrait-column .education-photo-frame img{max-height:600px}.education-next-step{max-width:560px;margin:18px auto 0}.education-story{grid-row:2}.education-record{grid-template-columns:34px minmax(0,1fr) 14px;gap:10px}.education-record-meta{font-size:10px}.skills-overview{padding-top:28px;padding-bottom:48px}.skills-count-board{min-height:160px}.skills-showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-showcase-card{min-height:310px;padding-inline:16px}.skills-work-link{margin-inline:-16px;padding-inline:16px}.skills-endnote{grid-template-columns:1fr;gap:9px}.skills-endnote .underlink{margin-top:3px}}
 @media(max-width:500px){.education-showcase{padding-bottom:70px}.education-record{grid-template-columns:28px minmax(0,1fr);padding-block:18px}.education-record-mark{display:none}.education-record-meta{flex-direction:column;gap:3px}.education-record-meta span{text-align:left}.education-section-heading h2{font-size:32px}.training-highlight{padding:16px;gap:11px}.skills-overview-copy h2{font-size:47px}.skills-count-board{min-height:145px;padding:18px}.skills-board-caption{left:18px;bottom:11px;font-size:8px}.skills-showcase-grid{grid-template-columns:1fr}.skills-showcase-card{min-height:0;padding:18px 18px 0}.skills-work-link{margin-inline:-18px;padding-inline:18px}.skills-area-note{min-height:0}.skills-filters button{font-size:11px;padding:8px 9px}.skills-endnote{padding-bottom:65px}}
 @media(prefers-reduced-motion:reduce){.skills-signal i{animation:none!important}.skills-showcase-card{animation:none!important}}
+
+/* Image viewer: escape transformed cards with a body portal, then reveal in one calm motion. */
+.lightbox-backdrop{isolation:isolate;will-change:opacity;animation:lightbox-curtain-in .3s ease-out both}
+.lightbox-dialog{transform-origin:center center;will-change:opacity,transform;animation:lightbox-dialog-in .56s cubic-bezier(.16,1,.3,1) both}
+.lightbox-image{overflow:hidden;background:var(--surface2)}
+.lightbox-image img{opacity:0;transition:opacity .24s ease-out}
+.lightbox-image.is-ready img{opacity:1}
+.lightbox-loading-mark{position:absolute;inset:auto auto 16px 16px;z-index:2;padding:7px 10px;background:var(--surface);color:var(--muted);font:10px "Courier New",monospace;letter-spacing:.08em;animation:loading-mark-in .3s ease-out both}
+.lightbox-image.is-ready .lightbox-loading-mark{opacity:0;transition:opacity .18s ease-out}
+.lightbox-dialog{max-height:94dvh}
+@keyframes lightbox-curtain-in{from{opacity:0}to{opacity:1}}
+@keyframes lightbox-dialog-in{0%{opacity:0;transform:translateY(24px) scale(.965)}68%{opacity:1;transform:translateY(-3px) scale(1.004)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes loading-mark-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.lightbox-backdrop{padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}.lightbox-dialog{max-height:96dvh}.lightbox-image{height:65dvh}}
+@media(prefers-reduced-motion:reduce){.lightbox-backdrop,.lightbox-dialog,.lightbox-loading-mark{animation:none!important}.lightbox-image img,.lightbox-image.is-ready .lightbox-loading-mark{transition:none!important}.lightbox-image img{opacity:1}}
