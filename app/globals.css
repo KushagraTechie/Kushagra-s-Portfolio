@@ -250,3 +250,8 @@ body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink
 @keyframes loading-mark-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.lightbox-backdrop{padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}.lightbox-dialog{max-height:96dvh}.lightbox-image{height:65dvh}}
 @media(prefers-reduced-motion:reduce){.lightbox-backdrop,.lightbox-dialog,.lightbox-loading-mark{animation:none!important}.lightbox-image img,.lightbox-image.is-ready .lightbox-loading-mark{transition:none!important}.lightbox-image img{opacity:1}}
+
+/* A brief page-entry motion carries the same calm character between portfolio sections. */
+.route-entry{transform-origin:top center;animation:route-entry-in .62s cubic-bezier(.18,.76,.24,1) both}
+@keyframes route-entry-in{0%{opacity:0;transform:translateY(13px) scale(.996)}68%{opacity:1;transform:translateY(-2px) scale(1)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.route-entry{animation:none!important}}
